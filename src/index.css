@@ -1,0 +1,105 @@
+/* Global reset — Tailwind handles all styling via CDN */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+}
+
+/* Floating animation */
+.floating {
+  animation: floating 6s ease-in-out infinite;
+}
+@keyframes floating {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(90deg, #006c49, #0058be);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* How-it-works step connector line */
+.step-line::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 100%;
+  height: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    #006c49 0, #006c49 5px,
+    transparent 5px, transparent 10px
+  );
+  z-index: -1;
+}
+
+/* Diet plan markdown output */
+.diet-output h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #006c49;
+  margin-top: 20px;
+  margin-bottom: 6px;
+  border-bottom: 2px solid #10b981;
+  padding-bottom: 4px;
+}
+.diet-output h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0058be;
+  margin-top: 14px;
+  margin-bottom: 4px;
+}
+.diet-output ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 4px 0;
+}
+.diet-output li {
+  font-size: 14px;
+  color: #3c4a42;
+  line-height: 1.7;
+}
+.diet-output p {
+  font-size: 14px;
+  color: #3c4a42;
+  margin: 4px 0;
+}
+.diet-output strong {
+  color: #006c49;
+}
